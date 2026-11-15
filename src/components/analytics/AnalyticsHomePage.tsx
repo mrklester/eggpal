@@ -12,30 +12,9 @@ type NavCardProps = {
 
 const NavCard = ({ title, description, icon, onClick }: NavCardProps) => {
   return (
-    <Box
-      as="button"
-      onClick={onClick}
-      textAlign="left"
-      w="full"
-      p="4"
-      rounded="xl"
-      bg="white"
-      border="1px solid"
-      borderColor="gray.200"
-      boxShadow="sm"
-      _hover={{ boxShadow: 'md', borderColor: 'gray.300' }}
-    >
+    <Box as="button" onClick={onClick} textAlign="left" w="full" p="4" rounded="xl" bg="white" border="1px solid" borderColor="gray.200" boxShadow="sm" _hover={{ boxShadow: 'md', borderColor: 'gray.300' }}>
       <HStack gap="3" align="start">
-        <Box
-          flexShrink={0}
-          w="10"
-          h="10"
-          rounded="lg"
-          bg="gray.100"
-          display="flex"
-          alignItems="center"
-          justifyContent="center"
-        >
+        <Box flexShrink={0} w="10" h="10" rounded="lg" bg="gray.100" display="flex" alignItems="center" justifyContent="center">
           <Icon as={icon} boxSize="5" color="gray.700" />
         </Box>
         <Stack gap="1" flex="1" minW={0}>
@@ -65,27 +44,17 @@ const AnalyticsHomePage = () => {
 
       <SimpleGrid columns={{ base: 1, sm: 2 }} gap="4">
         <NavCard
-          title="Egg Inventory Left"
-          description="See total harvested, sold, and remaining eggs."
+          title="Egg Price Profitability"
+          description="Estimate profit based on feed cost, duration, selling price, and daily production."
           icon={MdOutlineCompareArrows}
-          onClick={() => navigate('/admin/analytics/egg-inventory-left')}
+          onClick={() => navigate('/admin/analytics/egg-price-profitability')}
         />
-        <NavCard
-          title="Profit Comparison"
-          description="Compare Profit, Expenses, and Sales between two months."
-          icon={MdOutlineCompareArrows}
-          onClick={() => navigate('/admin/analytics/profit')}
-        />
-        <NavCard
-          title="Egg Production Comparison"
-          description="Compare Peak, Lowest, Average, and Total production by size between two months."
-          icon={MdOutlineCompareArrows}
-          onClick={() => navigate('/admin/analytics/egg-production')}
-        />
+        <NavCard title="Egg Inventory Left" description="See total harvested, sold, and remaining eggs." icon={MdOutlineCompareArrows} onClick={() => navigate('/admin/analytics/egg-inventory-left')} />
+        <NavCard title="Profit Comparison" description="Compare Profit, Expenses, and Sales between two months." icon={MdOutlineCompareArrows} onClick={() => navigate('/admin/analytics/profit')} />
+        <NavCard title="Egg Production Comparison" description="Compare Peak, Lowest, Average, and Total production by size between two months." icon={MdOutlineCompareArrows} onClick={() => navigate('/admin/analytics/egg-production')} />
       </SimpleGrid>
     </Box>
   );
 };
 
 export default AnalyticsHomePage;
-

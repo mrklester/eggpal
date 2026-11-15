@@ -14,6 +14,7 @@ import AnalyticsHomePage from '../components/analytics/AnalyticsHomePage';
 import ProfitComparisonPage from '../components/analytics/ProfitComparisonPage';
 import EggProductionComparisonPage from '../components/analytics/EggProductionComparisonPage';
 import EggInventoryLeftPage from '../components/analytics/EggInventoryLeftPage';
+import EggPriceProfitabilityPage from '../components/analytics/EggPriceProfitabilityPage';
 
 const AppRoutes = () => {
   return (
@@ -28,6 +29,7 @@ const AppRoutes = () => {
         <Route path="log-history/expenses" element={<LogHistoryExpenses />} />
         <Route path="analytics" element={<AnalyticsHomePage />} />
         <Route path="analytics/egg-inventory-left" element={<EggInventoryLeftPage />} />
+        <Route path="analytics/egg-price-profitability" element={<EggPriceProfitabilityPage />} />
         <Route path="analytics/profit" element={<ProfitComparisonPage />} />
         <Route path="analytics/egg-production" element={<EggProductionComparisonPage />} />
       </Route>
