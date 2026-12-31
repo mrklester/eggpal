@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { getCurrentMonth } from '../../utils/month';
 import MonthSelect from '../common/MonthSelect';
 import PageHeader from '../common/PageHeader';
-import EggProductionCard from './EggProductionCard';
 import EggProductionChart from './EggProductionChart';
+import EggProductionTrendCard from './EggProductionTrendCard';
 import ExpensesCard from './ExpensesCard';
 import ProfitCard from './ProfitCard';
 import SalesCard from './SalesCard';
@@ -25,7 +25,7 @@ const DashboardPage = () => {
       </SimpleGrid>
 
       <EggProductionChart {...selectedMonth} />
-      <EggProductionCard {...selectedMonth} />
+      <EggProductionTrendCard />
     </Stack>
   );
 };
