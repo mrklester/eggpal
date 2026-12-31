@@ -1,36 +1,19 @@
-import { Box, Heading, SegmentGroup, SimpleGrid, Skeleton, Stack, Table, Text } from '@chakra-ui/react';
+import { Heading, SimpleGrid, Skeleton, Stack, Table, Text } from '@chakra-ui/react';
 import { useState } from 'react';
-import type { AnalyticsEggProductionTrendMonthResponse } from '../../entity/response/AnalyticsEggProductionTrendResponse';
 import { useGetEggProductionTrend } from '../../hooks/Analytics';
 import { EGG_SIZES } from '../../utils/eggSize';
 import { formatShortYearMonth, formatYearMonth, getCurrentMonth } from '../../utils/month';
+import AverageEggsChart from '../common/AverageEggsChart';
 import Card from '../common/Card';
 import ComparisonCard from '../common/ComparisonCard';
-import EggSizeLineChart from '../common/EggSizeLineChart';
+import MonthRangeSelect from '../common/MonthRangeSelect';
 import PageHeader from '../common/PageHeader';
-
-const RANGES = [
-  { value: '6', label: '6 months' },
-  { value: '12', label: '12 months' },
-];
 
 const formatPerDay = (value: number) => `${value.toLocaleString(undefined, { maximumFractionDigits: 1 })}/day`;
 
-/** Average eggs per logged day, so an unfinished month can be compared fairly with a full one. */
-const toDailyAverage = (month: AnalyticsEggProductionTrendMonthResponse) => {
-  const average = (total: number) => (month.daysLogged > 0 ? Math.round((total / month.daysLogged) * 10) / 10 : null);
-  return {
-    label: formatShortYearMonth(month),
-    small: average(month.small),
-    medium: average(month.medium),
-    large: average(month.large),
-    xlarge: average(month.xlarge),
-  };
-};
-
 const EggProductionTrendPage = () => {
-  const [range, setRange] = useState('6');
-  const { data, isLoading, isError, error } = useGetEggProductionTrend({ ...getCurrentMonth(), months: Number(range) });
+  const [range, setRange] = useState(6);
+  const { data, isLoading, isError, error } = useGetEggProductionTrend({ ...getCurrentMonth(), months: range });
 
   const months = data ?? [];
   const [previous, latest] = months.filter((month) => month.daysLogged > 0).slice(-2);
@@ -43,15 +26,7 @@ const EggProductionTrendPage = () => {
         backTo="/admin/analytics"
         backLabel="Back to analytics"
       >
-        <SegmentGroup.Root
-          value={range}
-          onValueChange={({ value }) => setRange(value ?? '6')}
-          aria-label="Months to show"
-          alignSelf={{ base: 'start', md: 'end' }}
-        >
-          <SegmentGroup.Indicator />
-          <SegmentGroup.Items items={RANGES} />
-        </SegmentGroup.Root>
+        <MonthRangeSelect value={range} onChange={setRange} />
       </PageHeader>
 
       {isError ? (
@@ -96,9 +71,7 @@ const EggProductionTrendPage = () => {
             <Heading as="h2" size="md" mb="3">
               Average eggs per day
             </Heading>
-            <Box height="320px">
-              <EggSizeLineChart data={months.map(toDailyAverage)} xKey="label" showDots />
-            </Box>
+            <AverageEggsChart months={months} />
           </Card>
 
           <Card p="0" overflow="hidden">
