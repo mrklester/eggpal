@@ -1,5 +1,6 @@
-import { Skeleton, Stat } from '@chakra-ui/react';
+import { FiShoppingCart } from 'react-icons/fi';
 import { useGetExpenses } from '../../hooks/Dashboard';
+import MoneyStatCard from '../common/MoneyStatCard';
 
 export type ExpensesCardProps = {
   year: number;
@@ -8,16 +9,9 @@ export type ExpensesCardProps = {
 };
 
 const ExpensesCard = ({ year, month }: ExpensesCardProps) => {
-  const { data: expenses, isLoading, isError } = useGetExpenses({ year, month });
-  const expensesText = isError ? 'Error' : `₱${(expenses ?? 0).toLocaleString()}`;
-  return (
-    <Stat.Root maxW={{ base: 'full', lg: '260px' }} borderWidth="1px" p="4" rounded="md">
-      <Stat.Label>Expenses</Stat.Label>
-      <Skeleton loading={isLoading} height="6" mt="1" rounded="md">
-        <Stat.ValueText>{expensesText}</Stat.ValueText>
-      </Skeleton>
-    </Stat.Root>
-  );
+  const { data, isLoading, isError } = useGetExpenses({ year, month });
+
+  return <MoneyStatCard label="Expenses" icon={FiShoppingCart} value={data} isLoading={isLoading} isError={isError} />;
 };
 
 export default ExpensesCard;

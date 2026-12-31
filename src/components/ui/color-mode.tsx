@@ -29,6 +29,7 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ColorModeButt
         <IconButton
           onClick={toggleColorMode}
           variant="ghost"
+          colorPalette="gray"
           aria-label="Toggle color mode"
           size="sm"
           ref={ref}

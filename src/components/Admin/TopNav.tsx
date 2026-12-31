@@ -1,33 +1,42 @@
-import { Box, Flex, Text, Button, HStack } from '@chakra-ui/react';
-import { GiHamburgerMenu } from 'react-icons/gi';
+import { Button, Flex, HStack, IconButton } from '@chakra-ui/react';
 import { FaRegUserCircle } from 'react-icons/fa';
-import { useNavigate } from 'react-router-dom';
+import { FiMenu } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import { ColorModeButton } from '../ui/color-mode';
 
 interface TopNavProps {
-  setIsSidebarOpen: () => void;
+  onOpenSidebar: () => void;
 }
 
-const TopNav = ({ setIsSidebarOpen }: TopNavProps) => {
-  const navigate = useNavigate();
-  return (
-    <Box borderBottomWidth="1px" p="4">
-      <Flex justify={{ base: 'space-between', md: 'end' }} align="center">
-        <Box display={{ base: 'flex', md: 'none' }}>
-          <GiHamburgerMenu onClick={setIsSidebarOpen} />
-        </Box>
-        <HStack>
-          <ColorModeButton />
-          <Button onClick={() => navigate('/log-homepage')} variant="subtle">
-            ESS
-          </Button>
-          <Text fontSize="2xl">
-            <FaRegUserCircle />
-          </Text>
-        </HStack>
-      </Flex>
-    </Box>
-  );
-};
+const TopNav = ({ onOpenSidebar }: TopNavProps) => (
+  <Flex
+    as="header"
+    h="16"
+    flexShrink={0}
+    px={{ base: '4', md: '8' }}
+    align="center"
+    justify={{ base: 'space-between', md: 'end' }}
+    bg="bg.panel"
+    borderBottomWidth="1px"
+  >
+    <IconButton
+      display={{ base: 'inline-flex', md: 'none' }}
+      aria-label="Open menu"
+      variant="ghost"
+      colorPalette="gray"
+      size="sm"
+      onClick={onOpenSidebar}
+    >
+      <FiMenu />
+    </IconButton>
+    <HStack gap="2">
+      <ColorModeButton />
+      <Button asChild variant="outline" colorPalette="gray" size="sm" rounded="full">
+        <Link to="/log-homepage">ESS</Link>
+      </Button>
+      <FaRegUserCircle size="24" aria-hidden />
+    </HStack>
+  </Flex>
+);
 
 export default TopNav;

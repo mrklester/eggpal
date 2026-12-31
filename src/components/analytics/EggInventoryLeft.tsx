@@ -1,4 +1,5 @@
-import { Box, Flex, Heading, Stack, Text } from '@chakra-ui/react';
+import { SimpleGrid, Text } from '@chakra-ui/react';
+import Card from '../common/Card';
 
 export type EggInventoryLeftProps = {
   /** Sum of eggharvest.TotalQuantity (mock for now). */
@@ -32,43 +33,29 @@ const EggInventoryLeft = ({
   const eggsLeft = totalEggsHarvested - totalEggsSold;
 
   return (
-    <Box bg="bg.panel" border="1px solid" borderColor="border" rounded="xl" boxShadow="sm" p="4">
-      <Stack gap="1" mb="3">
-        <Heading fontSize="lg">EggInventoryLeft</Heading>
-        <Text fontSize="sm" color="fg.muted">
-          Inventory summary.
+    <SimpleGrid columns={{ base: 1, lg: 3 }} gap="4">
+      <Card bg="brand.subtle" borderColor="brand.muted">
+        <Text fontSize="sm" color="brand.fg">
+          Eggs Left
         </Text>
-      </Stack>
-
-      <Stack gap="2">
-        <Flex justify="space-between" align="center" gap="4">
+        <Text mt="1" fontSize="2xl" fontWeight="semibold" letterSpacing="tight">
+          {formatEggsLeft(eggsLeft)}
+        </Text>
+      </Card>
+      {[
+        { label: 'Total Eggs Harvested', value: totalEggsHarvested },
+        { label: 'Total Eggs Sold', value: totalEggsSold },
+      ].map(({ label, value }) => (
+        <Card key={label}>
           <Text fontSize="sm" color="fg.muted">
-            Total Eggs Harvested
+            {label}
           </Text>
-          <Text fontSize="sm" fontWeight="semibold">
-            {formatNumber(totalEggsHarvested)}
+          <Text mt="1" fontSize="2xl" fontWeight="semibold" letterSpacing="tight">
+            {formatNumber(value)}
           </Text>
-        </Flex>
-
-        <Flex justify="space-between" align="center" gap="4">
-          <Text fontSize="sm" color="fg.muted">
-            Total Eggs Sold
-          </Text>
-          <Text fontSize="sm" fontWeight="semibold">
-            {formatNumber(totalEggsSold)}
-          </Text>
-        </Flex>
-
-        <Flex justify="space-between" align="center" gap="4" pt="1" borderTop="1px solid" borderColor="border.muted">
-          <Text fontSize="sm" color="fg.muted">
-            Eggs Left
-          </Text>
-          <Text fontSize="sm" fontWeight="semibold">
-            {formatEggsLeft(eggsLeft)}
-          </Text>
-        </Flex>
-      </Stack>
-    </Box>
+        </Card>
+      ))}
+    </SimpleGrid>
   );
 };
 

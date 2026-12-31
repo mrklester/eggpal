@@ -1,5 +1,6 @@
-import { Box, Heading, Skeleton, Stack, Text } from '@chakra-ui/react';
+import { Skeleton, Stack, Text } from '@chakra-ui/react';
 import { useGetEggInventoryLeft } from '../../hooks/Analytics';
+import PageHeader from '../common/PageHeader';
 import EggInventoryLeft from './EggInventoryLeft';
 
 const EggInventoryLeftPage = () => {
@@ -10,26 +11,24 @@ const EggInventoryLeftPage = () => {
   const totalEggsSold = data?.totalEggsSold ?? 8_275;
 
   return (
-    <Box minH="100dvh" w="full" p="4">
-      <Box pt="6" pb="4">
-        <Stack gap="1">
-          <Heading fontSize="2xl">Egg Inventory Left</Heading>
-          <Text color="fg.muted" fontSize="sm">
-            Shows total eggs harvested, total eggs sold, and remaining inventory
-          </Text>
-        </Stack>
-      </Box>
+    <Stack gap="6">
+      <PageHeader
+        title="Egg Inventory Left"
+        description="Total eggs harvested, total eggs sold, and what remains."
+        backTo="/admin/analytics"
+        backLabel="Back to analytics"
+      />
 
       {isError ? (
-        <Text fontSize="sm" mb="3" color="fg.error">
+        <Text fontSize="sm" color="fg.error">
           Failed to load inventory{error?.message ? `: ${error.message}` : '.'}
         </Text>
       ) : null}
 
-      <Skeleton loading={isLoading} rounded="xl">
+      <Skeleton loading={isLoading} rounded="2xl">
         <EggInventoryLeft totalEggsHarvested={totalEggsHarvested} totalEggsSold={totalEggsSold} />
       </Skeleton>
-    </Box>
+    </Stack>
   );
 };
 
