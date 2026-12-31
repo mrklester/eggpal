@@ -1,6 +1,7 @@
 import type { ElementType } from 'react';
 import { Box, Heading, HStack, Icon, SimpleGrid, Stack, Text, Button } from '@chakra-ui/react';
 import { useNavigate } from 'react-router-dom';
+import { ColorModeButton } from '../ui/color-mode';
 import { FiDollarSign, FiPackage, FiTrendingUp } from 'react-icons/fi';
 
 type LogNavCardProps = {
@@ -12,14 +13,14 @@ type LogNavCardProps = {
 
 const LogNavCard = ({ title, description, icon, onClick }: LogNavCardProps) => {
   return (
-    <Box as="button" onClick={onClick} textAlign="left" w="full" p="4" rounded="xl" bg="white" border="1px solid" borderColor="gray.200" boxShadow="sm" _hover={{ boxShadow: 'md', borderColor: 'gray.300' }}>
+    <Box as="button" onClick={onClick} textAlign="left" w="full" p="4" rounded="xl" bg="bg.panel" border="1px solid" borderColor="border" boxShadow="sm" _hover={{ boxShadow: 'md', borderColor: 'border.emphasized' }}>
       <HStack gap="3" align="start">
-        <Box flexShrink={0} w="10" h="10" rounded="lg" bg="gray.100" display="flex" alignItems="center" justifyContent="center">
-          <Icon as={icon} boxSize="5" color="gray.700" />
+        <Box flexShrink={0} w="10" h="10" rounded="lg" bg="bg.muted" display="flex" alignItems="center" justifyContent="center">
+          <Icon as={icon} boxSize="5" color="fg.muted" />
         </Box>
         <Stack gap="1" flex="1" minW={0}>
           <Heading fontSize="lg">{title}</Heading>
-          <Text fontSize="sm" color="gray.600">
+          <Text fontSize="sm" color="fg.muted">
             {description}
           </Text>
         </Stack>
@@ -34,6 +35,7 @@ const LogHomePage = () => {
   return (
     <Box minH="100dvh" w="full" p="4">
       <Box textAlign="right" mb="-4">
+        <ColorModeButton />
         <Button variant="ghost" textDecoration="underline" onClick={() => navigate('/admin/dashboard')}>
           Admin
         </Button>
@@ -41,7 +43,7 @@ const LogHomePage = () => {
       <Box pt="6" pb="4">
         <Stack gap="1">
           <Heading fontSize="2xl">Logs</Heading>
-          <Text color="gray.600" fontSize="sm">
+          <Text color="fg.muted" fontSize="sm">
             Choose what you want to record today.
           </Text>
         </Stack>

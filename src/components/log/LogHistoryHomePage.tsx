@@ -19,11 +19,11 @@ const NavCard = ({ title, description, icon, onClick }: NavCardProps) => {
       w="full"
       p="4"
       rounded="xl"
-      bg="white"
+      bg="bg.panel"
       border="1px solid"
-      borderColor="gray.200"
+      borderColor="border"
       boxShadow="sm"
-      _hover={{ boxShadow: 'md', borderColor: 'gray.300' }}
+      _hover={{ boxShadow: 'md', borderColor: 'border.emphasized' }}
     >
       <HStack gap="3" align="start">
         <Box
@@ -31,16 +31,16 @@ const NavCard = ({ title, description, icon, onClick }: NavCardProps) => {
           w="10"
           h="10"
           rounded="lg"
-          bg="gray.100"
+          bg="bg.muted"
           display="flex"
           alignItems="center"
           justifyContent="center"
         >
-          <Icon as={icon} boxSize="5" color="gray.700" />
+          <Icon as={icon} boxSize="5" color="fg.muted" />
         </Box>
         <Stack gap="1" flex="1" minW={0}>
           <Heading fontSize="lg">{title}</Heading>
-          <Text fontSize="sm" color="gray.600">
+          <Text fontSize="sm" color="fg.muted">
             {description}
           </Text>
         </Stack>
@@ -57,7 +57,7 @@ const LogHistoryHomePage = () => {
       <Box pt="6" pb="4">
         <Stack gap="1">
           <Heading fontSize="2xl">Log History</Heading>
-          <Text color="gray.600" fontSize="sm">
+          <Text color="fg.muted" fontSize="sm">
             View recent entries with search and pagination.
           </Text>
         </Stack>

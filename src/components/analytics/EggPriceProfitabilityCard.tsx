@@ -30,15 +30,15 @@ const EggPriceProfitabilityCard = () => {
   }, [feedExpenses, daysLast, avgEggPrice, avgDailyProduction]);
 
   const isProfitable = calc.profit >= 0;
-  const profitColor = isProfitable ? 'green.600' : 'red.600';
-  const profitBg = isProfitable ? 'green.50' : 'red.50';
+  const profitColor = isProfitable ? 'green.fg' : 'red.fg';
+  const profitBg = isProfitable ? 'bg.success' : 'bg.error';
   const profitLabel = isProfitable ? 'Profitable' : 'Loss';
 
   return (
-    <Box bg="white" border="1px solid" borderColor="gray.200" rounded="xl" boxShadow="sm" p="4">
+    <Box bg="bg.panel" border="1px solid" borderColor="border" rounded="xl" boxShadow="sm" p="4">
       <Stack gap="1" mb="3">
         <Heading fontSize="lg">Egg Price Profitability</Heading>
-        <Text fontSize="sm" color="gray.600">
+        <Text fontSize="sm" color="fg.muted">
           Estimate profit based on feed cost, duration, selling price, and average daily production.
         </Text>
       </Stack>
@@ -90,10 +90,10 @@ const EggPriceProfitabilityCard = () => {
         </Field.Root>
       </SimpleGrid>
 
-      <Box mt="4" pt="3" borderTop="1px solid" borderColor="gray.100">
+      <Box mt="4" pt="3" borderTop="1px solid" borderColor="border.muted">
         <Stack gap="2">
           <Flex justify="space-between" align="center" gap="4">
-            <Text fontSize="sm" color="gray.600">
+            <Text fontSize="sm" color="fg.muted">
               Estimated Revenue
             </Text>
             <Text fontSize="sm" fontWeight="semibold">
@@ -102,7 +102,7 @@ const EggPriceProfitabilityCard = () => {
           </Flex>
 
           <Flex justify="space-between" align="center" gap="4">
-            <Text fontSize="sm" color="gray.600">
+            <Text fontSize="sm" color="fg.muted">
               Feed Expenses
             </Text>
             <Text fontSize="sm" fontWeight="semibold">
@@ -123,7 +123,7 @@ const EggPriceProfitabilityCard = () => {
               <Text fontSize="sm" fontWeight="semibold" color={profitColor}>
                 Estimated Profit ({profitLabel})
               </Text>
-              <Text fontSize="xs" color="gray.600">
+              <Text fontSize="xs" color="fg.muted">
                 Revenue − feed expenses (for {Math.round(calc.days)} day{Math.round(calc.days) === 1 ? '' : 's'})
               </Text>
             </Stack>

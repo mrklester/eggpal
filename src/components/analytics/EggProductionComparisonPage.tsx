@@ -62,10 +62,10 @@ const MetricComparisonCard = ({
   const change = useMemo(() => calcChange(fromValue, toValue), [fromValue, toValue]);
 
   const changeColor =
-    change.direction === 'up' ? 'green.600' : change.direction === 'down' ? 'red.600' : 'gray.600';
+    change.direction === 'up' ? 'green.fg' : change.direction === 'down' ? 'red.fg' : 'fg.muted';
 
   const changeBg =
-    change.direction === 'up' ? 'green.50' : change.direction === 'down' ? 'red.50' : 'gray.50';
+    change.direction === 'up' ? 'bg.success' : change.direction === 'down' ? 'bg.error' : 'bg.muted';
 
   const changeText = (() => {
     if (change.direction === 'flat') return 'No change';
@@ -76,11 +76,11 @@ const MetricComparisonCard = ({
   })();
 
   return (
-    <Box borderWidth="1px" p="4" rounded="md" bg="white">
+    <Box borderWidth="1px" p="4" rounded="md" bg="bg.panel">
       <Flex justify="space-between" align="start" gap="3">
         <Stack gap="1">
           <Heading size="sm">{label}</Heading>
-          <Text fontSize="sm" color="gray.600">
+          <Text fontSize="sm" color="fg.muted">
             {getMonthLabel(fromMonth)} → {getMonthLabel(toMonth)}
           </Text>
         </Stack>
@@ -103,16 +103,16 @@ const MetricComparisonCard = ({
       </Flex>
 
       <Flex mt="4" gap="3" flexWrap="wrap">
-        <Box flex="1" minW="180px" borderWidth="1px" rounded="md" p="3" borderColor="gray.200">
-          <Text fontSize="xs" color="gray.500" fontWeight="semibold">
+        <Box flex="1" minW="180px" borderWidth="1px" rounded="md" p="3" borderColor="border">
+          <Text fontSize="xs" color="fg.muted" fontWeight="semibold">
             From ({getMonthLabel(fromMonth)} {YEAR})
           </Text>
           <Text mt="1" fontSize="lg" fontWeight="semibold">
             {formatValue(fromValue)}
           </Text>
         </Box>
-        <Box flex="1" minW="180px" borderWidth="1px" rounded="md" p="3" borderColor="gray.200">
-          <Text fontSize="xs" color="gray.500" fontWeight="semibold">
+        <Box flex="1" minW="180px" borderWidth="1px" rounded="md" p="3" borderColor="border">
+          <Text fontSize="xs" color="fg.muted" fontWeight="semibold">
             To ({getMonthLabel(toMonth)} {YEAR})
           </Text>
           <Text mt="1" fontSize="lg" fontWeight="semibold">
@@ -152,14 +152,14 @@ const EggProductionComparisonPage = () => {
       <Flex pt="6" pb="4" justify="space-between" align="start" gap="4" flexWrap="wrap">
         <Stack gap="1">
           <Heading fontSize="2xl">Egg Production Comparison</Heading>
-          <Text color="gray.600" fontSize="sm">
+          <Text color="fg.muted" fontSize="sm">
             Compare Peak, Lowest, Average, and Total production for each egg size between two months.
           </Text>
         </Stack>
 
         <Flex gap="3" flexWrap="wrap" justify="flex-end">
           <Box>
-            <Text fontSize="xs" color="gray.500" fontWeight="semibold" mb="1">
+            <Text fontSize="xs" color="fg.muted" fontWeight="semibold" mb="1">
               From Month
             </Text>
             <select
@@ -182,7 +182,7 @@ const EggProductionComparisonPage = () => {
           </Box>
 
           <Box>
-            <Text fontSize="xs" color="gray.500" fontWeight="semibold" mb="1">
+            <Text fontSize="xs" color="fg.muted" fontWeight="semibold" mb="1">
               To Month
             </Text>
             <select
@@ -214,7 +214,7 @@ const EggProductionComparisonPage = () => {
       ) : null}
 
       {isError && (
-        <Text fontSize="sm" mb="3" color="red.500">
+        <Text fontSize="sm" mb="3" color="fg.error">
           Failed to load comparison{error?.message ? `: ${error.message}` : '.'}
         </Text>
       )}

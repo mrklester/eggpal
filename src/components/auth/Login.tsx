@@ -2,6 +2,7 @@ import { Field, Input, Flex, Heading, Box, Button, VStack } from '@chakra-ui/rea
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { validateCredentials } from './AuthWorker';
+import { ColorModeButton } from '../ui/color-mode';
 
 interface FormValues {
   username: string;
@@ -21,10 +22,11 @@ const Login = () => {
   });
 
   return (
-    <Flex h="svh" w="full" justify="center" align="center" p="4">
+    <Flex h="svh" w="full" justify="center" align="center" p="4" position="relative">
+      <ColorModeButton position="absolute" top="4" right="4" />
       <Box
         border="2px solid"
-        borderColor="gray.400"
+        borderColor="border.emphasized"
         rounded="md"
         p="8"
         w={{ base: 'full', md: '1/3' }}

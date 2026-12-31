@@ -7,7 +7,7 @@ const EggPriceProfitabilityPage = () => {
       <Box pt="6" pb="4">
         <Stack gap="1">
           <Heading fontSize="2xl">Egg Price Profitability</Heading>
-          <Text color="gray.600" fontSize="sm">
+          <Text color="fg.muted" fontSize="sm">
             Estimate profit based on feed cost, duration, selling price, and average daily production.
           </Text>
         </Stack>

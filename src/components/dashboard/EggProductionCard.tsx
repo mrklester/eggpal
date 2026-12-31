@@ -32,12 +32,12 @@ const EggProductionCard = ({ year, month }: EggProductionCardProps) => {
       <Flex justify="space-between" align="center" mb="3" flexWrap="wrap" gap="2">
         <Heading size="sm">Egg Production Stats</Heading>
         {isError ? (
-          <Text fontSize="sm" color="gray.500">
+          <Text fontSize="sm" color="fg.muted">
             Error
           </Text>
         ) : (
           <Skeleton loading={isLoading} height="4" rounded="md">
-            <Text fontSize="sm" color="gray.500">
+            <Text fontSize="sm" color="fg.muted">
               {monthLabel} {year}
             </Text>
           </Skeleton>
@@ -50,14 +50,14 @@ const EggProductionCard = ({ year, month }: EggProductionCardProps) => {
 
           return (
             <Skeleton key={size} loading={isLoading} rounded="md">
-              <Box borderWidth="1px" p="4" rounded="md" bg="white">
+              <Box borderWidth="1px" p="4" rounded="md" bg="bg.panel">
                 <Heading size="sm" mb="3">
                   {toTitleCase(size)}
                 </Heading>
 
                 <Flex direction="column" gap="2">
                   <Flex justify="space-between" align="center">
-                    <Text fontSize="sm" color="gray.500">
+                    <Text fontSize="sm" color="fg.muted">
                       Peak
                     </Text>
                     <Text fontSize="sm" fontWeight="semibold">
@@ -66,7 +66,7 @@ const EggProductionCard = ({ year, month }: EggProductionCardProps) => {
                   </Flex>
 
                   <Flex justify="space-between" align="center">
-                    <Text fontSize="sm" color="gray.500">
+                    <Text fontSize="sm" color="fg.muted">
                       Average
                     </Text>
                     <Text fontSize="sm" fontWeight="semibold">
@@ -75,7 +75,7 @@ const EggProductionCard = ({ year, month }: EggProductionCardProps) => {
                   </Flex>
 
                   <Flex justify="space-between" align="center">
-                    <Text fontSize="sm" color="gray.500">
+                    <Text fontSize="sm" color="fg.muted">
                       Lowest
                     </Text>
                     <Text fontSize="sm" fontWeight="semibold">

@@ -14,14 +14,14 @@ const EggInventoryLeftPage = () => {
       <Box pt="6" pb="4">
         <Stack gap="1">
           <Heading fontSize="2xl">Egg Inventory Left</Heading>
-          <Text color="gray.600" fontSize="sm">
+          <Text color="fg.muted" fontSize="sm">
             Shows total eggs harvested, total eggs sold, and remaining inventory
           </Text>
         </Stack>
       </Box>
 
       {isError ? (
-        <Text fontSize="sm" mb="3" color="red.500">
+        <Text fontSize="sm" mb="3" color="fg.error">
           Failed to load inventory{error?.message ? `: ${error.message}` : '.'}
         </Text>
       ) : null}
