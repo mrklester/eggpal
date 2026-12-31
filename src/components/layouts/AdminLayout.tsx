@@ -1,29 +1,23 @@
-import { Flex, Stack } from '@chakra-ui/react';
-import TopNav from '../Admin/TopNav';
+import { Box, Flex } from '@chakra-ui/react';
+import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Sidebar from '../Admin/Sidebar';
-import { useBreakpointValue } from '@chakra-ui/react';
-import { useEffect, useState } from 'react';
+import TopNav from '../Admin/TopNav';
 
 const AdminLayout = () => {
-  const isMobile = useBreakpointValue({ base: true, md: false }) ?? false;
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  useEffect(() => {
-    if (isMobile) {
-      setIsSidebarOpen(true);
-      return;
-    }
-
-    setIsSidebarOpen(false);
-  }, [isMobile]);
   return (
     <Flex h="100dvh" w="full">
       <Sidebar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
-      <Stack w="full">
-        <TopNav setIsSidebarOpen={() => setIsSidebarOpen((prev) => !prev)} />
-        <Outlet />
-      </Stack>
+      <Flex direction="column" flex="1" minW={0}>
+        <TopNav onOpenSidebar={() => setIsSidebarOpen(true)} />
+        <Box as="main" flex="1" overflowY="auto" px={{ base: '4', md: '8' }} py={{ base: '6', md: '8' }}>
+          <Box maxW="6xl" mx="auto">
+            <Outlet />
+          </Box>
+        </Box>
+      </Flex>
     </Flex>
   );
 };

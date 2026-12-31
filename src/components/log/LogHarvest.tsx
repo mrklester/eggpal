@@ -1,8 +1,7 @@
-import { Field, Input, Box, Heading, Stack, Button, HStack, IconButton } from '@chakra-ui/react';
+import { Field, Input, SimpleGrid } from '@chakra-ui/react';
+import LogFormPage from './LogFormPage';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
 import { useLogHarvest } from '../../hooks/Log';
-import { FiArrowLeft } from 'react-icons/fi';
 import { toast } from 'react-toastify';
 import axios from 'axios';
 
@@ -13,8 +12,14 @@ interface FormValues {
   xlarge: number;
 }
 
+const EGG_SIZES = [
+  { name: 'small', label: 'Small' },
+  { name: 'medium', label: 'Medium' },
+  { name: 'large', label: 'Large' },
+  { name: 'xlarge', label: 'XLarge' },
+] as const;
+
 const LogHarvest = () => {
-  const navigate = useNavigate();
   const logHarvestMutation = useLogHarvest();
   const { register, handleSubmit, reset } = useForm<FormValues>();
 
@@ -34,52 +39,22 @@ const LogHarvest = () => {
   });
 
   return (
-    <Box p="4" w="full" minH="100dvh">
-      <Stack w="full" gap="4">
-        <HStack gap="2">
-          <IconButton
-            aria-label="Back to log home"
-            variant="ghost"
-            onClick={() => navigate('/log-homepage')}
-          >
-            <FiArrowLeft />
-          </IconButton>
-          <Heading fontSize="2xl">Log Harvest</Heading>
-        </HStack>
-        <form onSubmit={onSubmit} id="log-harvest-form">
-          <Stack gap="4" flex="1">
-            <Field.Root>
-              <Field.Label>Small</Field.Label>
-              <Input {...register('small')} type="number" />
-            </Field.Root>
-            <Field.Root>
-              <Field.Label>Medium</Field.Label>
-              <Input {...register('medium')} type="number" />
-            </Field.Root>
-            <Field.Root>
-              <Field.Label>Large</Field.Label>
-              <Input {...register('large')} type="number" />
-            </Field.Root>
-            <Field.Root>
-              <Field.Label>XLarge</Field.Label>
-              <Input {...register('xlarge')} type="number" />
-            </Field.Root>
-          </Stack>
-        </form>
-      </Stack>
-
-      <Box position="fixed" left="0" right="0" bottom="0" p="4">
-        <Button
-          type="submit"
-          form="log-harvest-form"
-          w="full"
-          loading={logHarvestMutation.isPending}
-          disabled={logHarvestMutation.isPending}
-        >
-          Save Harvest
-        </Button>
-      </Box>
-    </Box>
+    <LogFormPage
+      title="Log Harvest"
+      description="Enter how many eggs you collected for each size."
+      submitLabel="Save Harvest"
+      isSaving={logHarvestMutation.isPending}
+      onSubmit={onSubmit}
+    >
+      <SimpleGrid columns={2} gap="4">
+        {EGG_SIZES.map(({ name, label }) => (
+          <Field.Root key={name}>
+            <Field.Label>{label}</Field.Label>
+            <Input {...register(name)} type="number" inputMode="numeric" placeholder="0" size="lg" rounded="lg" />
+          </Field.Root>
+        ))}
+      </SimpleGrid>
+    </LogFormPage>
   );
 };
 

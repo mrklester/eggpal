@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 import { useGetEggProductionMonth } from '../../hooks/Dashboard';
+import Card from '../common/Card';
 import type { EggProductionChartPoint, EggProductionMonthResponse } from '../../entity/response/EggProductionResponse';
 
 export type EggProductionChartProps = {
@@ -17,6 +18,7 @@ const GRID_COLOR = 'var(--chakra-colors-border)';
 const TOOLTIP_STYLE = {
   backgroundColor: 'var(--chakra-colors-bg-panel)',
   borderColor: 'var(--chakra-colors-border)',
+  borderRadius: '12px',
   color: 'var(--chakra-colors-fg)',
 };
 
@@ -38,9 +40,11 @@ const EggProductionChart = ({ year, month }: EggProductionChartProps) => {
   const chartData = useMemo(() => (data ? toChartPoints(data) : []), [data]);
 
   return (
-    <Box mt="6" borderWidth="1px" borderRadius="md" p="4">
+    <Card>
       <Flex justify="space-between" align="center" gap="3" mb="3" flexWrap="wrap">
-        <Heading size="sm">Daily Egg Production (by size)</Heading>
+        <Heading as="h2" size="md">
+          Daily Egg Production (by size)
+        </Heading>
       </Flex>
 
       {isError && (
@@ -61,12 +65,12 @@ const EggProductionChart = ({ year, month }: EggProductionChartProps) => {
 
           {!isError ? (
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData} margin={{ top: 8, right: 16, left: -25, bottom: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} />
-                <XAxis dataKey="day" stroke={AXIS_COLOR} />
-                <YAxis stroke={AXIS_COLOR} />
+              <LineChart data={chartData} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
+                <CartesianGrid vertical={false} stroke={GRID_COLOR} />
+                <XAxis dataKey="day" stroke={AXIS_COLOR} fontSize={12} axisLine={false} tickLine={false} />
+                <YAxis stroke={AXIS_COLOR} fontSize={12} width={36} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
-                <Legend />
+                <Legend iconType="circle" iconSize={8} formatter={(name) => <span style={{ color: AXIS_COLOR, fontSize: 14 }}>{name}</span>} />
 
                 <Line type="monotone" dataKey="small" name="Small" stroke="#3182CE" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="medium" name="Medium" stroke="#38A169" strokeWidth={2} dot={false} />
@@ -79,7 +83,7 @@ const EggProductionChart = ({ year, month }: EggProductionChartProps) => {
           )}
         </Box>
       </Skeleton>
-    </Box>
+    </Card>
   );
 };
 

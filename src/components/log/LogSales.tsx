@@ -1,8 +1,7 @@
-import { Input, Field, Button, Box, Stack, Heading, HStack, IconButton } from '@chakra-ui/react';
+import { Field, Input, InputGroup, NativeSelect, SimpleGrid } from '@chakra-ui/react';
+import LogFormPage from './LogFormPage';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
 import { useLogSales } from '../../hooks/Log';
-import { FiArrowLeft } from 'react-icons/fi';
 import { toast } from 'react-toastify';
 import axios from 'axios';
 
@@ -16,9 +15,8 @@ interface FormValues {
 const EGGS_PER_TRAY = 30;
 
 const LogSales = () => {
-  const navigate = useNavigate();
   const logSalesMutation = useLogSales();
-  const { register, handleSubmit, reset } = useForm<FormValues>();
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>();
   const onSubmit = handleSubmit((data) => {
     if (logSalesMutation.isPending) return;
 
@@ -44,88 +42,80 @@ const LogSales = () => {
       },
     );
   });
+
   return (
-    <Box minH="100dvh" w="full" display="flex" flexDirection="column" p="4">
-      <Stack flex="1" gap="4">
-        <HStack gap="2">
-          <IconButton
-            aria-label="Back to log home"
-            variant="ghost"
-            onClick={() => navigate('/log-homepage')}
+    <LogFormPage
+      title="Log Sales"
+      description="Record the egg size, amount, and quantity sold."
+      submitLabel="Save Sales"
+      isSaving={logSalesMutation.isPending}
+      onSubmit={onSubmit}
+    >
+      <Field.Root invalid={!!errors.eggSize}>
+        <Field.Label>Egg Size</Field.Label>
+        <NativeSelect.Root size="lg">
+          <NativeSelect.Field
+            rounded="lg"
+            defaultValue=""
+            {...register('eggSize', {
+              required: 'Egg size is required',
+            })}
           >
-            <FiArrowLeft />
-          </IconButton>
-          <Heading fontSize="2xl">Log Sales</Heading>
-        </HStack>
-        <form onSubmit={onSubmit} id="log-sales-form">
-          <Stack gap="4">
-            <Field.Root>
-              <Field.Label>Egg Size</Field.Label>
-              <select
-                defaultValue=""
-                {...register('eggSize', {
-                  required: 'Eggsize is required',
-                })}
-                style={{
-                  width: '100%',
-                  border: '0.5px solid gray',
-                  borderColor: 'gray',
-                  padding: '6px',
-                  borderRadius: '6px',
-                }}
-              >
-                <option value="">Select egg size</option>
-                <option value="small">Small</option>
-                <option value="medium">Medium</option>
-                <option value="large">Large</option>
-                <option value="xlarge">Xlarge</option>
-              </select>
-            </Field.Root>
-            <Field.Root>
-              <Field.Label>Amount</Field.Label>
-              <Input
-                type="number"
-                placeholder="Enter Amount"
-                {...register('amount', { valueAsNumber: true, min: 0 })}
-              />
-            </Field.Root>
-            <Field.Root>
-              <Field.Label>Tray</Field.Label>
-              <Input
-                type="number"
-                placeholder="Enter trays"
-                {...register('trays', {
-                  valueAsNumber: true,
-                  min: 0,
-                })}
-              />
-            </Field.Root>
-            <Field.Root>
-              <Field.Label>Piece</Field.Label>
-              <Input
-                type="number"
-                placeholder="Enter additional pieces"
-                {...register('pieces', {
-                  valueAsNumber: true,
-                  min: 0,
-                })}
-              />
-            </Field.Root>
-          </Stack>
-        </form>
-      </Stack>
-      <Box position="fixed" bottom="0" left="0" right="0" p="4">
-        <Button
-          type="submit"
-          form="log-sales-form"
-          w="full"
-          loading={logSalesMutation.isPending}
-          disabled={logSalesMutation.isPending}
-        >
-          Save Sales
-        </Button>
-      </Box>
-    </Box>
+            <option value="">Select egg size</option>
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+            <option value="xlarge">XLarge</option>
+          </NativeSelect.Field>
+          <NativeSelect.Indicator />
+        </NativeSelect.Root>
+        <Field.ErrorText>{errors.eggSize?.message}</Field.ErrorText>
+      </Field.Root>
+      <Field.Root>
+        <Field.Label>Amount</Field.Label>
+        <InputGroup startElement="₱">
+          <Input
+            type="number"
+            inputMode="decimal"
+            placeholder="Enter amount"
+            size="lg"
+            rounded="lg"
+            {...register('amount', { valueAsNumber: true, min: 0 })}
+          />
+        </InputGroup>
+      </Field.Root>
+      <SimpleGrid columns={2} gap="4">
+        <Field.Root>
+          <Field.Label>Trays</Field.Label>
+          <Input
+            type="number"
+            inputMode="numeric"
+            placeholder="0"
+            size="lg"
+            rounded="lg"
+            {...register('trays', {
+              valueAsNumber: true,
+              min: 0,
+            })}
+          />
+          <Field.HelperText>1 tray = {EGGS_PER_TRAY} eggs</Field.HelperText>
+        </Field.Root>
+        <Field.Root>
+          <Field.Label>Extra pieces</Field.Label>
+          <Input
+            type="number"
+            inputMode="numeric"
+            placeholder="0"
+            size="lg"
+            rounded="lg"
+            {...register('pieces', {
+              valueAsNumber: true,
+              min: 0,
+            })}
+          />
+        </Field.Root>
+      </SimpleGrid>
+    </LogFormPage>
   );
 };
 

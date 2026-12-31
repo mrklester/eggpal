@@ -1,5 +1,6 @@
-import { Skeleton, Stat } from '@chakra-ui/react';
+import { FiTrendingUp } from 'react-icons/fi';
 import { useGetSales } from '../../hooks/Dashboard';
+import MoneyStatCard from '../common/MoneyStatCard';
 
 export type SalesCardProps = {
   year: number;
@@ -8,16 +9,9 @@ export type SalesCardProps = {
 };
 
 const SalesCard = ({ year, month }: SalesCardProps) => {
-  const { data: sales, isLoading, isError } = useGetSales({ year, month });
-  const salesText = isError ? 'Error' : `₱${(sales ?? 0).toLocaleString()}`;
-  return (
-    <Stat.Root maxW={{ base: 'full', lg: '260px' }} borderWidth="1px" p="4" rounded="md">
-      <Stat.Label>Sales</Stat.Label>
-      <Skeleton loading={isLoading} height="6" mt="1" rounded="md">
-        <Stat.ValueText>{salesText}</Stat.ValueText>
-      </Skeleton>
-    </Stat.Root>
-  );
+  const { data, isLoading, isError } = useGetSales({ year, month });
+
+  return <MoneyStatCard label="Sales" icon={FiTrendingUp} value={data} isLoading={isLoading} isError={isError} />;
 };
 
 export default SalesCard;
