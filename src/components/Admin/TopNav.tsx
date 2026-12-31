@@ -2,6 +2,7 @@ import { Box, Flex, Text, Button, HStack } from '@chakra-ui/react';
 import { GiHamburgerMenu } from 'react-icons/gi';
 import { FaRegUserCircle } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
+import { ColorModeButton } from '../ui/color-mode';
 
 interface TopNavProps {
   setIsSidebarOpen: () => void;
@@ -16,6 +17,7 @@ const TopNav = ({ setIsSidebarOpen }: TopNavProps) => {
           <GiHamburgerMenu onClick={setIsSidebarOpen} />
         </Box>
         <HStack>
+          <ColorModeButton />
           <Button onClick={() => navigate('/log-homepage')} variant="subtle">
             ESS
           </Button>

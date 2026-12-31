@@ -1,0 +1,5 @@
+/* Native dropdown lists do not pick up Chakra theme colors by themselves. */
+option {
+  background-color: var(--chakra-colors-bg-panel);
+  color: var(--chakra-colors-fg);
+}

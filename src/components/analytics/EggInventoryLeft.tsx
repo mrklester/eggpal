@@ -32,17 +32,17 @@ const EggInventoryLeft = ({
   const eggsLeft = totalEggsHarvested - totalEggsSold;
 
   return (
-    <Box bg="white" border="1px solid" borderColor="gray.200" rounded="xl" boxShadow="sm" p="4">
+    <Box bg="bg.panel" border="1px solid" borderColor="border" rounded="xl" boxShadow="sm" p="4">
       <Stack gap="1" mb="3">
         <Heading fontSize="lg">EggInventoryLeft</Heading>
-        <Text fontSize="sm" color="gray.600">
+        <Text fontSize="sm" color="fg.muted">
           Inventory summary.
         </Text>
       </Stack>
 
       <Stack gap="2">
         <Flex justify="space-between" align="center" gap="4">
-          <Text fontSize="sm" color="gray.600">
+          <Text fontSize="sm" color="fg.muted">
             Total Eggs Harvested
           </Text>
           <Text fontSize="sm" fontWeight="semibold">
@@ -51,7 +51,7 @@ const EggInventoryLeft = ({
         </Flex>
 
         <Flex justify="space-between" align="center" gap="4">
-          <Text fontSize="sm" color="gray.600">
+          <Text fontSize="sm" color="fg.muted">
             Total Eggs Sold
           </Text>
           <Text fontSize="sm" fontWeight="semibold">
@@ -59,8 +59,8 @@ const EggInventoryLeft = ({
           </Text>
         </Flex>
 
-        <Flex justify="space-between" align="center" gap="4" pt="1" borderTop="1px solid" borderColor="gray.100">
-          <Text fontSize="sm" color="gray.600">
+        <Flex justify="space-between" align="center" gap="4" pt="1" borderTop="1px solid" borderColor="border.muted">
+          <Text fontSize="sm" color="fg.muted">
             Eggs Left
           </Text>
           <Text fontSize="sm" fontWeight="semibold">
