@@ -15,6 +15,14 @@ export type SalesHistoryItemResponse = {
   amount: number;
 };
 
+export type EggLossHistoryItemResponse = {
+  id: number;
+  date: string; // YYYY-MM-DD
+  eggSize: string;
+  reason: string;
+  quantity: number;
+};
+
 export type ExpensesHistoryItemResponse = {
   id: number;
   date: string; // YYYY-MM-DD

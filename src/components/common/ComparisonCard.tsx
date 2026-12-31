@@ -1,19 +1,18 @@
 import { Badge, Flex, Heading, SimpleGrid, Text } from '@chakra-ui/react';
 import { FiArrowDownRight, FiArrowUpRight } from 'react-icons/fi';
-import { getMonthLabel } from '../../utils/month';
+import { formatYearMonth, type YearMonth } from '../../utils/month';
 import Card from './Card';
 
 type ComparisonCardProps = {
   label: string;
-  year: number;
-  fromMonth: number;
-  toMonth: number;
+  fromMonth: YearMonth;
+  toMonth: YearMonth;
   fromValue: number;
   toValue: number;
   formatValue: (value: number) => string;
 };
 
-const ComparisonCard = ({ label, year, fromMonth, toMonth, fromValue, toValue, formatValue }: ComparisonCardProps) => {
+const ComparisonCard = ({ label, fromMonth, toMonth, fromValue, toValue, formatValue }: ComparisonCardProps) => {
   const delta = toValue - fromValue;
   const percent = fromValue === 0 ? null : (delta / Math.abs(fromValue)) * 100;
   const sign = delta > 0 ? '+' : '';
@@ -44,7 +43,7 @@ const ComparisonCard = ({ label, year, fromMonth, toMonth, fromValue, toValue, f
         ].map(({ month, value }, index) => (
           <div key={index}>
             <Text fontSize="xs" color="fg.muted">
-              {getMonthLabel(month)} {year}
+              {formatYearMonth(month)}
             </Text>
             <Text fontSize="xl" fontWeight="semibold" letterSpacing="tight" color={index === 0 ? 'fg.muted' : undefined}>
               {formatValue(value)}

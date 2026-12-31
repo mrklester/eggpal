@@ -1,5 +1,5 @@
 import { SimpleGrid, Stack } from '@chakra-ui/react';
-import { LuCalculator, LuChartColumn, LuEgg, LuScale } from 'react-icons/lu';
+import { LuCalculator, LuChartColumn, LuEgg, LuScale, LuTrendingUp } from 'react-icons/lu';
 import NavCard from '../common/NavCard';
 import PageHeader from '../common/PageHeader';
 
@@ -8,14 +8,20 @@ const AnalyticsHomePage = () => (
     <PageHeader title="Analytics" description="Compare performance across months and spot trends." />
     <SimpleGrid columns={{ base: 1, lg: 2 }} gap="4">
       <NavCard
+        title="Egg Production Trend"
+        description="See if each egg size is going up or down over 6 or 12 months."
+        icon={LuTrendingUp}
+        to="/admin/analytics/egg-production-trend"
+      />
+      <NavCard
         title="Egg Price Profitability"
-        description="Estimate profit based on feed cost, duration, selling price, and daily production."
+        description="Check if your egg price covers the feed, using your logs."
         icon={LuCalculator}
         to="/admin/analytics/egg-price-profitability"
       />
       <NavCard
         title="Egg Inventory Left"
-        description="See total harvested, sold, and remaining eggs."
+        description="See how many eggs of each size are left to sell."
         icon={LuEgg}
         to="/admin/analytics/egg-inventory-left"
       />
