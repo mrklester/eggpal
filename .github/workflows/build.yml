@@ -1,17 +1,30 @@
 name: Project Build Check
-on: [push]
+
+# Checks feature branches. Pushes to main are checked by deploy.yml.
+on:
+  push:
+    branches-ignore: [main, gh-pages]
+    paths-ignore: ['.claude/**', '.cursor/**', '**.md']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
 
-      - run: |
-          npm ci
-          npm run build
-          npm run lint
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run build
