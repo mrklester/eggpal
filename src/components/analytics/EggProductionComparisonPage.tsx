@@ -1,12 +1,11 @@
 import { Box, Heading, HStack, SimpleGrid, Skeleton, Stack, Text } from '@chakra-ui/react';
 import { useMemo, useState } from 'react';
 import { useGetEggProductionComparison } from '../../hooks/Analytics';
+import { getCurrentMonth, getPreviousMonth } from '../../utils/month';
 import ComparisonCard from '../common/ComparisonCard';
 import MonthSelect from '../common/MonthSelect';
 import PageHeader from '../common/PageHeader';
 import type { AnalyticsEggProductionSizeMetricsResponse } from '../../entity/response/AnalyticsEggProductionComparisonResponse';
-
-const YEAR = new Date().getFullYear();
 
 const SIZE_ORDER = ['small', 'medium', 'large', 'xlarge'] as const;
 
@@ -29,14 +28,14 @@ const bySizeMap = (sizes: AnalyticsEggProductionSizeMetricsResponse[]) => {
 };
 
 const EggProductionComparisonPage = () => {
-  const [fromMonth, setFromMonth] = useState(() => Math.max(1, new Date().getMonth()));
-  const [toMonth, setToMonth] = useState(() => new Date().getMonth() + 1);
+  const [fromMonth, setFromMonth] = useState(() => getPreviousMonth(getCurrentMonth()));
+  const [toMonth, setToMonth] = useState(getCurrentMonth);
 
   const { data, isLoading, isError, error } = useGetEggProductionComparison({
-    fromYear: YEAR,
-    fromMonth,
-    toYear: YEAR,
-    toMonth,
+    fromYear: fromMonth.year,
+    fromMonth: fromMonth.month,
+    toYear: toMonth.year,
+    toMonth: toMonth.month,
   });
 
   const fromBySize = useMemo(() => bySizeMap(data?.from.sizes ?? []), [data?.from.sizes]);
@@ -46,8 +45,8 @@ const EggProductionComparisonPage = () => {
     <Stack gap="6">
       <PageHeader title="Egg Production Comparison" description="Compare production for each egg size between two months." backTo="/admin/analytics" backLabel="Back to analytics">
         <HStack gap="3">
-          <MonthSelect label="From Month" ariaLabel="Select from month" year={YEAR} value={fromMonth} onChange={setFromMonth} />
-          <MonthSelect label="To Month" ariaLabel="Select to month" year={YEAR} value={toMonth} onChange={setToMonth} />
+          <MonthSelect label="From Month" ariaLabel="Select from month" value={fromMonth} onChange={setFromMonth} />
+          <MonthSelect label="To Month" ariaLabel="Select to month" value={toMonth} onChange={setToMonth} />
         </HStack>
       </PageHeader>
 
@@ -72,7 +71,6 @@ const EggProductionComparisonPage = () => {
                     <Skeleton key={key} loading={isLoading} rounded="2xl">
                       <ComparisonCard
                         label={label}
-                        year={YEAR}
                         fromMonth={fromMonth}
                         toMonth={toMonth}
                         fromValue={from?.[key] ?? 0}

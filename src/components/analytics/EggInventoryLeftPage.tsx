@@ -6,15 +6,11 @@ import EggInventoryLeft from './EggInventoryLeft';
 const EggInventoryLeftPage = () => {
   const { data, isLoading, isError, error } = useGetEggInventoryLeft();
 
-  // UI-first fallback until backend endpoint is implemented.
-  const totalEggsHarvested = data?.totalEggsHarvested ?? 12_450;
-  const totalEggsSold = data?.totalEggsSold ?? 8_275;
-
   return (
     <Stack gap="6">
       <PageHeader
         title="Egg Inventory Left"
-        description="Total eggs harvested, total eggs sold, and what remains."
+        description="Eggs harvested, minus eggs sold, broken or used."
         backTo="/admin/analytics"
         backLabel="Back to analytics"
       />
@@ -25,9 +21,8 @@ const EggInventoryLeftPage = () => {
         </Text>
       ) : null}
 
-      <Skeleton loading={isLoading} rounded="2xl">
-        <EggInventoryLeft totalEggsHarvested={totalEggsHarvested} totalEggsSold={totalEggsSold} />
-      </Skeleton>
+      {isLoading ? <Skeleton height="240px" rounded="2xl" /> : null}
+      {data ? <EggInventoryLeft inventory={data} /> : null}
     </Stack>
   );
 };

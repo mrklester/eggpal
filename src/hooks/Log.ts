@@ -1,8 +1,10 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import {
+  getEggLossHistory,
   getExpensesHistory,
   getHarvestHistory,
   getSalesHistory,
+  logEggLoss,
   logExpenses,
   logHarvest,
   logSales,
@@ -11,8 +13,10 @@ import {
 import type { HarvestPayload } from '../entity/payload/HarvestPayload';
 import type { ExpensesPayload } from '../entity/payload/ExpensesPayload';
 import type { SalesPayload } from '../entity/payload/SalesPayload';
+import type { EggLossPayload } from '../entity/payload/EggLossPayload';
 import type { PagedResponse } from '../entity/response/PagedResponse';
 import type {
+  EggLossHistoryItemResponse,
   ExpensesHistoryItemResponse,
   HarvestHistoryItemResponse,
   SalesHistoryItemResponse,
@@ -36,6 +40,12 @@ export const useLogSales = () => {
   });
 };
 
+export const useLogEggLoss = () => {
+  return useMutation<string, Error, EggLossPayload>({
+    mutationFn: (data) => logEggLoss(data),
+  });
+};
+
 export const useGetHarvestHistory = (params: GetHistoryParams) => {
   return useQuery<PagedResponse<HarvestHistoryItemResponse>, Error>({
     queryKey: ['harvest-history', params.page, params.pageSize, params.search ?? ''],
@@ -47,6 +57,13 @@ export const useGetSalesHistory = (params: GetHistoryParams) => {
   return useQuery<PagedResponse<SalesHistoryItemResponse>, Error>({
     queryKey: ['sales-history', params.page, params.pageSize, params.search ?? ''],
     queryFn: () => getSalesHistory(params),
+  });
+};
+
+export const useGetEggLossHistory = (params: GetHistoryParams) => {
+  return useQuery<PagedResponse<EggLossHistoryItemResponse>, Error>({
+    queryKey: ['egg-loss-history', params.page, params.pageSize, params.search ?? ''],
+    queryFn: () => getEggLossHistory(params),
   });
 };
 

@@ -2,6 +2,7 @@ import { Field, Input, InputGroup, NativeSelect, SimpleGrid } from '@chakra-ui/r
 import LogFormPage from './LogFormPage';
 import { useForm } from 'react-hook-form';
 import { useLogSales } from '../../hooks/Log';
+import { EGGS_PER_TRAY } from '../../utils/eggSize';
 import { toast } from 'react-toastify';
 import axios from 'axios';
 
@@ -11,8 +12,6 @@ interface FormValues {
   trays: number;
   pieces: number;
 }
-
-const EGGS_PER_TRAY = 30;
 
 const LogSales = () => {
   const logSalesMutation = useLogSales();

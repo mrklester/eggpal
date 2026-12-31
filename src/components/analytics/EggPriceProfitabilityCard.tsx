@@ -11,12 +11,19 @@ const toNumber = (value: NumberInputState): number => {
 
 const formatCurrency = (value: number) => `₱${Math.round(value).toLocaleString()}`;
 
-const EggPriceProfitabilityCard = () => {
-  // UI-only: local state inputs (swap with persistence/API later if desired).
-  const [feedExpenses, setFeedExpenses] = useState<NumberInputState>('3500');
-  const [daysLast, setDaysLast] = useState<NumberInputState>('14');
-  const [avgEggPrice, setAvgEggPrice] = useState<NumberInputState>('8');
-  const [avgDailyProduction, setAvgDailyProduction] = useState<NumberInputState>('120');
+export type EggPriceNumbers = {
+  feedExpenses: NumberInputState;
+  daysLast: NumberInputState;
+  avgEggPrice: NumberInputState;
+  avgDailyProduction: NumberInputState;
+};
+
+/** The numbers can be edited freely; they only start from `initialNumbers`. */
+const EggPriceProfitabilityCard = ({ initialNumbers }: { initialNumbers: EggPriceNumbers }) => {
+  const [feedExpenses, setFeedExpenses] = useState(initialNumbers.feedExpenses);
+  const [daysLast, setDaysLast] = useState(initialNumbers.daysLast);
+  const [avgEggPrice, setAvgEggPrice] = useState(initialNumbers.avgEggPrice);
+  const [avgDailyProduction, setAvgDailyProduction] = useState(initialNumbers.avgDailyProduction);
 
   const calc = useMemo(() => {
     const feed = Math.max(0, toNumber(feedExpenses));
@@ -30,6 +37,7 @@ const EggPriceProfitabilityCard = () => {
     return { feed, days, price, daily, revenue, profit };
   }, [feedExpenses, daysLast, avgEggPrice, avgDailyProduction]);
 
+  const hasAllNumbers = [feedExpenses, daysLast, avgEggPrice, avgDailyProduction].every((value) => value.trim() !== '');
   const isProfitable = calc.profit >= 0;
   const profitColor = isProfitable ? 'green.fg' : 'red.fg';
   const profitBg = isProfitable ? 'bg.success' : 'bg.error';
@@ -97,27 +105,35 @@ const EggPriceProfitabilityCard = () => {
         <Heading as="h2" size="md" mb="4">
           Estimate
         </Heading>
-        <Box p="4" rounded="xl" bg={profitBg}>
-          <Text fontSize="sm" fontWeight="medium" color={profitColor}>
-            Estimated Profit ({profitLabel})
+        {hasAllNumbers ? (
+          <>
+            <Box p="4" rounded="xl" bg={profitBg}>
+              <Text fontSize="sm" fontWeight="medium" color={profitColor}>
+                Estimated Profit ({profitLabel})
+              </Text>
+              <Text fontSize="3xl" fontWeight="semibold" letterSpacing="tight" color={profitColor}>
+                {formatCurrency(calc.profit)}
+              </Text>
+              <Text fontSize="xs" color="fg.muted">
+                Revenue − feed expenses (for {Math.round(calc.days)} day{Math.round(calc.days) === 1 ? '' : 's'})
+              </Text>
+            </Box>
+            <Stack gap="3" mt="4" fontSize="sm">
+              <Flex justify="space-between" gap="4">
+                <Text color="fg.muted">Estimated Revenue</Text>
+                <Text fontWeight="semibold">{formatCurrency(calc.revenue)}</Text>
+              </Flex>
+              <Flex justify="space-between" gap="4">
+                <Text color="fg.muted">Feed Expenses</Text>
+                <Text fontWeight="semibold">{formatCurrency(calc.feed)}</Text>
+              </Flex>
+            </Stack>
+          </>
+        ) : (
+          <Text fontSize="sm" color="fg.muted">
+            Fill in all four numbers to see your estimate.
           </Text>
-          <Text fontSize="3xl" fontWeight="semibold" letterSpacing="tight" color={profitColor}>
-            {formatCurrency(calc.profit)}
-          </Text>
-          <Text fontSize="xs" color="fg.muted">
-            Revenue − feed expenses (for {Math.round(calc.days)} day{Math.round(calc.days) === 1 ? '' : 's'})
-          </Text>
-        </Box>
-        <Stack gap="3" mt="4" fontSize="sm">
-          <Flex justify="space-between" gap="4">
-            <Text color="fg.muted">Estimated Revenue</Text>
-            <Text fontWeight="semibold">{formatCurrency(calc.revenue)}</Text>
-          </Flex>
-          <Flex justify="space-between" gap="4">
-            <Text color="fg.muted">Feed Expenses</Text>
-            <Text fontWeight="semibold">{formatCurrency(calc.feed)}</Text>
-          </Flex>
-        </Stack>
+        )}
       </Card>
     </SimpleGrid>
   );

@@ -1,5 +1,6 @@
 import { SimpleGrid, Stack } from '@chakra-ui/react';
 import { useState } from 'react';
+import { getCurrentMonth } from '../../utils/month';
 import MonthSelect from '../common/MonthSelect';
 import PageHeader from '../common/PageHeader';
 import EggProductionCard from './EggProductionCard';
@@ -9,23 +10,22 @@ import ProfitCard from './ProfitCard';
 import SalesCard from './SalesCard';
 
 const DashboardPage = () => {
-  const [selectedMonth, setSelectedMonth] = useState(() => new Date().getMonth() + 1);
-  const selectedYear = 2026;
+  const [selectedMonth, setSelectedMonth] = useState(getCurrentMonth);
 
   return (
     <Stack gap="6">
       <PageHeader title="Dashboard" description="Your farm's money and egg production for the month.">
-        <MonthSelect year={selectedYear} value={selectedMonth} onChange={setSelectedMonth} ariaLabel="Select month" />
+        <MonthSelect value={selectedMonth} onChange={setSelectedMonth} ariaLabel="Select month" />
       </PageHeader>
 
       <SimpleGrid columns={{ base: 1, lg: 3 }} gap="4">
-        <ProfitCard year={selectedYear} month={selectedMonth} />
-        <ExpensesCard year={selectedYear} month={selectedMonth} />
-        <SalesCard year={selectedYear} month={selectedMonth} />
+        <ProfitCard {...selectedMonth} />
+        <ExpensesCard {...selectedMonth} />
+        <SalesCard {...selectedMonth} />
       </SimpleGrid>
 
-      <EggProductionChart year={selectedYear} month={selectedMonth} />
-      <EggProductionCard year={selectedYear} month={selectedMonth} />
+      <EggProductionChart {...selectedMonth} />
+      <EggProductionCard {...selectedMonth} />
     </Stack>
   );
 };
