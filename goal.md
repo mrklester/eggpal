@@ -27,7 +27,7 @@ The numbers in the examples are made up.
 
 ### 2. How many eggs are we producing, and in which sizes?
 
-- **Where to look:** Dashboard > Average eggs per day (last 6 or 12 months) and Daily Egg Production. For monthly totals, Analytics > Egg Production Trend. For peak and lowest, Analytics > Egg Production Comparison.
+- **Where to look:** Dashboard > Average eggs per day (last 6 or 12 months) and Daily Egg Production. For all sizes together, Log History > Harvest History. For monthly totals, Analytics > Egg Production Trend. For peak and lowest, Analytics > Egg Production Comparison.
 - **What to log:** Log Harvest (number of eggs per size)
 - **How it's calculated, for each size:**
   - Harvests logged on the same day are added together first
