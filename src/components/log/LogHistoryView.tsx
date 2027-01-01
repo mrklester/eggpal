@@ -21,6 +21,8 @@ type LogHistoryViewProps<T> = {
   data?: PagedResponse<T>;
   isLoading: boolean;
   isError: boolean;
+  /** Extra content above the table, such as a chart. */
+  children?: ReactNode;
 };
 
 const LogHistoryView = <T extends { id: number }>({
@@ -33,6 +35,7 @@ const LogHistoryView = <T extends { id: number }>({
   data,
   isLoading,
   isError,
+  children,
 }: LogHistoryViewProps<T>) => {
   const { page, setPage, searchInput, setSearchInput, submitSearch, params } = history;
   const items = data?.items ?? [];
@@ -41,6 +44,8 @@ const LogHistoryView = <T extends { id: number }>({
   return (
     <Stack gap="6">
       <PageHeader title={title} backTo="/admin/log-history" backLabel="Back to log history" />
+
+      {children}
 
       <Card p="0" overflow="hidden">
         <form

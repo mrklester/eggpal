@@ -3,6 +3,7 @@ import type { HarvestHistoryItemResponse } from '../../entity/response/LogHistor
 import { useHistorySearch } from '../../hooks/HistorySearch';
 import { useGetHarvestHistory } from '../../hooks/Log';
 import LogHistoryView, { type HistoryColumn } from './LogHistoryView';
+import TotalEggsTrendCard from './TotalEggsTrendCard';
 
 const COLUMNS: HistoryColumn<HarvestHistoryItemResponse>[] = [
   { header: 'Date', render: (item) => item.date },
@@ -28,7 +29,9 @@ const LogHistoryHarvest = () => {
       data={data}
       isLoading={isLoading}
       isError={isError}
-    />
+    >
+      <TotalEggsTrendCard />
+    </LogHistoryView>
   );
 };
 

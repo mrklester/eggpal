@@ -1,7 +1,7 @@
-import { Badge, Flex, Heading, SimpleGrid, Text } from '@chakra-ui/react';
-import { FiArrowDownRight, FiArrowUpRight } from 'react-icons/fi';
+import { Flex, Heading, SimpleGrid, Text } from '@chakra-ui/react';
 import { formatYearMonth, type YearMonth } from '../../utils/month';
 import Card from './Card';
+import ChangeBadge from './ChangeBadge';
 
 type ComparisonCardProps = {
   label: string;
@@ -13,27 +13,13 @@ type ComparisonCardProps = {
 };
 
 const ComparisonCard = ({ label, fromMonth, toMonth, fromValue, toValue, formatValue }: ComparisonCardProps) => {
-  const delta = toValue - fromValue;
-  const percent = fromValue === 0 ? null : (delta / Math.abs(fromValue)) * 100;
-  const sign = delta > 0 ? '+' : '';
-  const percentText = percent === null ? 'N/A' : `${sign}${percent.toFixed(1)}%`;
-  const changeText = delta === 0 ? 'No change' : `${sign}${formatValue(delta)} (${percentText})`;
-
   return (
     <Card>
       <Flex justify="space-between" align="center" gap="2" flexWrap="wrap">
         <Heading as="h3" size="sm">
           {label}
         </Heading>
-        <Badge
-          size="md"
-          rounded="full"
-          bg={delta > 0 ? 'bg.success' : delta < 0 ? 'bg.error' : 'bg.muted'}
-          color={delta > 0 ? 'green.fg' : delta < 0 ? 'red.fg' : 'fg.muted'}
-        >
-          {delta > 0 ? <FiArrowUpRight /> : delta < 0 ? <FiArrowDownRight /> : null}
-          {changeText}
-        </Badge>
+        <ChangeBadge fromValue={fromValue} toValue={toValue} formatValue={formatValue} />
       </Flex>
 
       <SimpleGrid columns={2} gap="4" mt="4">
