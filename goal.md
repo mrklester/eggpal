@@ -67,13 +67,15 @@ The numbers in the examples are made up.
 ### 5. Is our egg price high enough to cover the feed?
 
 - **Where to look:** Analytics > Egg Price Profitability
-- **What to log:** Log Expenses (feeds), Log Sales (amount and number of eggs) and Log Harvest
-- **How it's calculated, for the month you pick:**
-  - Feed expenses = all feed expenses in the month
-  - Days = days in the month, or days so far if it's the current month
-  - Average price per egg = sales amount / eggs sold, using only sales that have an egg count
-  - Average eggs per day = eggs harvested / number of days with a harvest log
-  - Estimated revenue = price per egg x eggs per day x days
+- **What to type in:** this is a calculator, so it doesn't use your logs
+  - Feed expenses, and how many days the feed will last
+  - For each egg size: average price per egg and average eggs per day. Leave a size blank if you don't sell it.
+- **How it's calculated:**
+  - Revenue for each size = price per egg x eggs per day x days
+  - Estimated revenue = the revenue of all sizes added together
   - **Estimated profit = Estimated revenue - Feed expenses**
-- **Example:** ₱8 per egg x 100 eggs per day x 30 days = ₱24,000. Minus ₱9,000 feed = **₱15,000 estimated profit**
-- **How to read it:** green means the price covers the feed, and red means it doesn't. It's an estimate that assumes every egg is sold and the month's feed is used that month. You can change any number to try a different price.
+- **Example:** feed costs ₱9,000 and lasts 30 days
+  - Medium: ₱7 x 60 eggs per day x 30 days = ₱12,600
+  - Large: ₱8 x 40 eggs per day x 30 days = ₱9,600
+  - ₱22,200 revenue - ₱9,000 feed = **₱13,200 estimated profit**
+- **How to read it:** green means your prices cover the feed, and red means they don't. It's an estimate that assumes every egg is sold.

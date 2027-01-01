@@ -34,10 +34,3 @@ export const formatYearMonth = ({ year, month }: YearMonth) =>
 /** For example "Dec 2026". */
 export const formatShortYearMonth = ({ year, month }: YearMonth) =>
   `${new Date(year, month - 1, 1).toLocaleString(undefined, { month: 'short' })} ${year}`;
-
-/** Days in the month, or the days passed so far when it is the current month. */
-export const getDaysSoFar = ({ year, month }: YearMonth) => {
-  const current = getCurrentMonth();
-  const isCurrent = current.year === year && current.month === month;
-  return isCurrent ? new Date().getDate() : new Date(year, month, 0).getDate();
-};

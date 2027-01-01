@@ -2,7 +2,6 @@ import { axiosInstance } from './apiClient';
 import type { AnalyticsProfitComparisonResponse } from '../entity/response/AnalyticsProfitComparisonResponse';
 import type { AnalyticsEggProductionComparisonResponse } from '../entity/response/AnalyticsEggProductionComparisonResponse';
 import type { AnalyticsEggInventoryLeftResponse } from '../entity/response/AnalyticsEggInventoryLeftResponse';
-import type { AnalyticsEggPriceInputsResponse } from '../entity/response/AnalyticsEggPriceInputsResponse';
 import type { AnalyticsEggProductionTrendMonthResponse } from '../entity/response/AnalyticsEggProductionTrendResponse';
 import type { YearMonth } from '../utils/month';
 
@@ -62,10 +61,5 @@ export const getEggProductionTrend = async (
     '/analytics/egg-production-trend',
     { params },
   );
-  return response.data;
-};
-
-export const getEggPriceInputs = async (params: YearMonth): Promise<AnalyticsEggPriceInputsResponse> => {
-  const response = await axiosInstance.get<AnalyticsEggPriceInputsResponse>('/analytics/egg-price-inputs', { params });
   return response.data;
 };
