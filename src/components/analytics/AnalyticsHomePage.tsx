@@ -15,7 +15,7 @@ const AnalyticsHomePage = () => (
       />
       <NavCard
         title="Egg Price Profitability"
-        description="Check if your egg price covers the feed, using your logs."
+        description="Calculate if your egg prices cover the feed, using your own numbers."
         icon={LuCalculator}
         to="/admin/analytics/egg-price-profitability"
       />

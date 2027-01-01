@@ -3,7 +3,6 @@ import {
   getProfitComparison,
   getEggProductionComparison,
   getEggInventoryLeft,
-  getEggPriceInputs,
   getEggProductionTrend,
   type GetProfitComparisonParams,
   type GetEggProductionComparisonParams,
@@ -12,9 +11,7 @@ import {
 import type { AnalyticsProfitComparisonResponse } from '../entity/response/AnalyticsProfitComparisonResponse';
 import type { AnalyticsEggProductionComparisonResponse } from '../entity/response/AnalyticsEggProductionComparisonResponse';
 import type { AnalyticsEggInventoryLeftResponse } from '../entity/response/AnalyticsEggInventoryLeftResponse';
-import type { AnalyticsEggPriceInputsResponse } from '../entity/response/AnalyticsEggPriceInputsResponse';
 import type { AnalyticsEggProductionTrendMonthResponse } from '../entity/response/AnalyticsEggProductionTrendResponse';
-import type { YearMonth } from '../utils/month';
 
 export const useGetProfitComparison = (params: GetProfitComparisonParams) => {
   return useQuery<AnalyticsProfitComparisonResponse, Error>({
@@ -66,12 +63,5 @@ export const useGetEggProductionTrend = ({ year, month, months }: GetEggProducti
   return useQuery<AnalyticsEggProductionTrendMonthResponse[], Error>({
     queryKey: ['analytics-egg-production-trend', year, month, months],
     queryFn: () => getEggProductionTrend({ year, month, months }),
-  });
-};
-
-export const useGetEggPriceInputs = ({ year, month }: YearMonth) => {
-  return useQuery<AnalyticsEggPriceInputsResponse, Error>({
-    queryKey: ['analytics-egg-price-inputs', year, month],
-    queryFn: () => getEggPriceInputs({ year, month }),
   });
 };
