@@ -9,6 +9,7 @@ Help a small egg farm record its daily work and see whether it's making money.
   - How many eggs do we have left to sell?
   - Are we doing better or worse than another month?
   - Is our egg price high enough to cover the feed?
+  - How long did the chickens take to lay their first egg?
 
 ## How each question is answered
 
@@ -79,3 +80,13 @@ The numbers in the examples are made up.
   - Large: ₱8 x 40 eggs per day x 30 days = ₱9,600
   - ₱22,200 revenue - ₱9,000 feed = **₱13,200 estimated profit**
 - **How to read it:** green means your prices cover the feed, and red means they don't. It's an estimate that assumes every egg is sold.
+
+### 6. How long did the chickens take to lay their first egg?
+
+- **Where to look:** Dashboard > First egg
+- **What to log:** the date the chickens arrived (saved once, on the card itself) and Log Harvest
+- **How it's calculated:**
+  - First egg = the earliest harvest log, on or after the arrival date, with more than 0 eggs
+  - **Days to first egg = first egg date - arrival date**
+- **Example:** arrived January 1, first egg January 10 = **9 days**
+- **How to read it:** until the first egg is logged, the card shows how many days have passed since they arrived. It assumes all the chickens arrived together.
