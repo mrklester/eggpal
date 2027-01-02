@@ -11,7 +11,16 @@ export type SalesCardProps = {
 const SalesCard = ({ year, month }: SalesCardProps) => {
   const { data, isLoading, isError } = useGetSales({ year, month });
 
-  return <MoneyStatCard label="Sales" icon={FiTrendingUp} value={data} isLoading={isLoading} isError={isError} />;
+  return (
+    <MoneyStatCard
+      label="Sales"
+      icon={FiTrendingUp}
+      value={data}
+      isLoading={isLoading}
+      isError={isError}
+      to="/admin/log-history/sales"
+    />
+  );
 };
 
 export default SalesCard;

@@ -1,16 +1,7 @@
 import { SimpleGrid, Stack, Table, Text } from '@chakra-ui/react';
 import type { AnalyticsEggInventoryLeftResponse } from '../../entity/response/AnalyticsEggInventoryLeftResponse';
-import { EGGS_PER_TRAY, getEggSizeLabel } from '../../utils/eggSize';
+import { formatEggsLeft, getEggSizeLabel } from '../../utils/eggSize';
 import Card from '../common/Card';
-
-const formatEggsLeft = (eggsLeft: number) => {
-  // If negative (more sold or used than harvested), keep it simple and show as pieces.
-  if (eggsLeft < EGGS_PER_TRAY) return `${eggsLeft.toLocaleString()} pieces`;
-
-  const trays = Math.floor(eggsLeft / EGGS_PER_TRAY);
-  const pieces = eggsLeft % EGGS_PER_TRAY;
-  return `${trays.toLocaleString()} trays and ${pieces.toLocaleString()} pieces`;
-};
 
 const EggInventoryLeft = ({ inventory }: { inventory: AnalyticsEggInventoryLeftResponse }) => {
   const { totalEggsHarvested, totalEggsSold, totalEggsLost, eggsLeft, salesWithoutEggCount, sizes } = inventory;

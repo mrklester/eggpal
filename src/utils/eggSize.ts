@@ -9,3 +9,15 @@ export const EGG_SIZES = [
 ] as const;
 
 export const getEggSizeLabel = (size: string) => EGG_SIZES.find(({ key }) => key === size)?.label ?? size;
+
+const formatCount = (count: number, unit: string) => `${count.toLocaleString()} ${unit}${count === 1 ? '' : 's'}`;
+
+/** For example "9 trays and 10 pieces". */
+export const formatEggsLeft = (eggsLeft: number) => {
+  // If negative (more sold or used than harvested), keep it simple and show as pieces.
+  if (eggsLeft < EGGS_PER_TRAY) return formatCount(eggsLeft, 'piece');
+
+  const trays = formatCount(Math.floor(eggsLeft / EGGS_PER_TRAY), 'tray');
+  const pieces = eggsLeft % EGGS_PER_TRAY;
+  return pieces === 0 ? trays : `${trays} and ${formatCount(pieces, 'piece')}`;
+};

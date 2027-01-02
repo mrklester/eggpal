@@ -11,7 +11,16 @@ export type ExpensesCardProps = {
 const ExpensesCard = ({ year, month }: ExpensesCardProps) => {
   const { data, isLoading, isError } = useGetExpenses({ year, month });
 
-  return <MoneyStatCard label="Expenses" icon={FiShoppingCart} value={data} isLoading={isLoading} isError={isError} />;
+  return (
+    <MoneyStatCard
+      label="Expenses"
+      icon={FiShoppingCart}
+      value={data}
+      isLoading={isLoading}
+      isError={isError}
+      to="/admin/log-history/expenses"
+    />
+  );
 };
 
 export default ExpensesCard;
