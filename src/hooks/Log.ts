@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   getEggLossHistory,
   getExpensesHistory,
@@ -23,8 +23,10 @@ import type {
 } from '../entity/response/LogHistoryResponse';
 
 export const useLogHarvest = () => {
+  const queryClient = useQueryClient();
   return useMutation<string, Error, HarvestPayload>({
     mutationFn: (data) => logHarvest(data),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['first-egg'] }),
   });
 };
 

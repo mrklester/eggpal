@@ -1,11 +1,23 @@
 import { axiosInstance } from './apiClient';
 import type { EggProductionMonthResponse } from '../entity/response/EggProductionResponse';
 import type { EggProductionStatsResponse } from '../entity/response/EggProductionStatsResponse';
+import type { FirstEggResponse } from '../entity/response/FirstEggResponse';
 
 export type GetMonthlyFinancialParams = {
   year: number;
   /** Month number 1-12 */
   month: number;
+};
+
+export const getFirstEgg = async (): Promise<FirstEggResponse> => {
+  const response = await axiosInstance.get<FirstEggResponse>('/get-first-egg');
+  return response.data;
+};
+
+/** @param arrivalDate yyyy-MM-dd */
+export const saveArrivalDate = async (arrivalDate: string): Promise<string> => {
+  const response = await axiosInstance.post('/save-arrival-date', { arrivalDate });
+  return response.data.message;
 };
 
 export const getProfit = async (params: GetMonthlyFinancialParams) => {

@@ -6,6 +6,7 @@ import PageHeader from '../common/PageHeader';
 import EggProductionChart from './EggProductionChart';
 import EggProductionTrendCard from './EggProductionTrendCard';
 import ExpensesCard from './ExpensesCard';
+import FirstEggCard from './FirstEggCard';
 import ProfitCard from './ProfitCard';
 import SalesCard from './SalesCard';
 
@@ -24,6 +25,7 @@ const DashboardPage = () => {
         <SalesCard {...selectedMonth} />
       </SimpleGrid>
 
+      <FirstEggCard />
       <EggProductionChart {...selectedMonth} />
       <EggProductionTrendCard />
     </Stack>

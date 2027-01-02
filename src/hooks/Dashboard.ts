@@ -2,14 +2,32 @@ import {
   getEggProductionMonth,
   getEggProductionStats,
   getExpenses,
+  getFirstEgg,
   getProfit,
   getSales,
+  saveArrivalDate,
   type GetMonthlyFinancialParams,
   type GetEggProductionMonthParams,
 } from '../service/DashboardService';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { EggProductionMonthResponse } from '../entity/response/EggProductionResponse';
 import type { EggProductionStatsResponse } from '../entity/response/EggProductionStatsResponse';
+import type { FirstEggResponse } from '../entity/response/FirstEggResponse';
+
+export const useGetFirstEgg = () => {
+  return useQuery<FirstEggResponse, Error>({
+    queryKey: ['first-egg'],
+    queryFn: getFirstEgg,
+  });
+};
+
+export const useSaveArrivalDate = () => {
+  const queryClient = useQueryClient();
+  return useMutation<string, Error, string>({
+    mutationFn: (arrivalDate) => saveArrivalDate(arrivalDate),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['first-egg'] }),
+  });
+};
 
 export const useGetProfit = (params: GetMonthlyFinancialParams) => {
   return useQuery<number, Error>({
