@@ -5,6 +5,7 @@ description: >-
   that it responds. Also stops or restarts it. Use when the user asks to run,
   start, debug, restart or stop the EggPal API or backend, or when the app shows
   network errors because the API is not running.
+disable-model-invocation: true
 ---
 
 # Run EggPalAPI

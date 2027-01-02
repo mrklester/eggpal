@@ -4,6 +4,7 @@ description: >-
   Builds the HabitPal frontend and publishes it to the gh-pages branch, which
   GitHub Pages serves as a website. Use when the user asks to deploy, publish
   or update the site on GitHub Pages, or to run gh-pages.
+disable-model-invocation: true
 ---
 
 # Deploy to GitHub Pages
