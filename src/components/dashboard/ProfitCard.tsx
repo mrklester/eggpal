@@ -11,7 +11,19 @@ export type ProfitCardProps = {
 const ProfitCard = ({ year, month }: ProfitCardProps) => {
   const { data, isLoading, isError } = useGetProfit({ year, month });
 
-  return <MoneyStatCard label="Profit" icon={FiDollarSign} value={data} isLoading={isLoading} isError={isError} />;
+  const profit = data ?? 0;
+  const isLoss = profit < 0;
+
+  return (
+    <MoneyStatCard
+      label={isLoss ? 'Loss' : 'Profit'}
+      icon={FiDollarSign}
+      value={Math.abs(profit)}
+      isLoading={isLoading}
+      isError={isError}
+      isNegative={isLoss}
+    />
+  );
 };
 
 export default ProfitCard;

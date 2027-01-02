@@ -39,7 +39,7 @@ The numbers in the examples are made up.
 **How to find the answer**
 
 1. Open **Dashboard** and pick the month.
-2. Look at the **Profit** card.
+2. Look at the first money card. It says **Profit**, or **Loss** in red.
 
 **The math**
 
@@ -50,8 +50,8 @@ The numbers in the examples are made up.
 
 **How to answer**
 
-- Above zero: "Yes, we made money this month."
-- Below zero: "No, we spent more than we earned."
+- Profit: "Yes, we made money this month."
+- Loss: "No, we spent more than we earned."
 
 **What must be logged:** sales and expenses.
 

@@ -10,6 +10,7 @@ import ExpensesCard from './ExpensesCard';
 import FirstEggCard from './FirstEggCard';
 import ProfitCard from './ProfitCard';
 import SalesCard from './SalesCard';
+import TodayHarvestCard from './TodayHarvestCard';
 
 const DashboardPage = () => {
   const [selectedMonth, setSelectedMonth] = useState(getCurrentMonth);
@@ -19,6 +20,8 @@ const DashboardPage = () => {
       <PageHeader title="Dashboard" description="Your farm's money and egg production for the month.">
         <MonthSelect value={selectedMonth} onChange={setSelectedMonth} ariaLabel="Select month" />
       </PageHeader>
+
+      <TodayHarvestCard />
 
       <SimpleGrid columns={{ base: 1, lg: 3 }} gap="4">
         <ProfitCard {...selectedMonth} />
