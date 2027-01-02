@@ -11,11 +11,13 @@ type MoneyStatCardProps = {
   value?: number;
   isLoading: boolean;
   isError: boolean;
+  /** Shows the amount in red. */
+  isNegative?: boolean;
   /** Page to open when the card is clicked. Leave out for a card that isn't clickable. */
   to?: string;
 };
 
-const MoneyStatCard = ({ label, icon, value, isLoading, isError, to }: MoneyStatCardProps) => {
+const MoneyStatCard = ({ label, icon, value, isLoading, isError, isNegative, to }: MoneyStatCardProps) => {
   const content = (
     <HStack gap="4">
       <IconBadge icon={icon} />
@@ -24,7 +26,13 @@ const MoneyStatCard = ({ label, icon, value, isLoading, isError, to }: MoneyStat
           {label}
         </Text>
         <Skeleton loading={isLoading} minH="8" rounded="md">
-          <Text fontSize="2xl" lineHeight="2rem" fontWeight="semibold" letterSpacing="tight" color={isError ? 'fg.error' : undefined}>
+          <Text
+            fontSize="2xl"
+            lineHeight="2rem"
+            fontWeight="semibold"
+            letterSpacing="tight"
+            color={isError || isNegative ? 'fg.error' : undefined}
+          >
             {isError ? 'Error' : `₱${(value ?? 0).toLocaleString()}`}
           </Text>
         </Skeleton>
