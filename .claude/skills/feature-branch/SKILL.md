@@ -5,6 +5,7 @@ description: >-
   US{number}_{ShortGoalName} from the purpose of the code changes, then
   creates that branch. Use when the user asks to create a feature branch,
   name a branch, start a branch, or move current work onto a new branch.
+disable-model-invocation: true
 ---
 
 # Feature branch

@@ -6,6 +6,7 @@ description: >-
   missing requirements, assumptions, edge cases and dependencies. Use when the
   user asks to analyze or gather requirements, plan or scope a feature, or be
   asked questions before building.
+disable-model-invocation: true
 ---
 
 # Requirements analysis
